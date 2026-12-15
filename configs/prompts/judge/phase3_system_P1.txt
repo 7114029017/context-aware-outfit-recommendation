@@ -1,0 +1,51 @@
+
+Task: first assess and then improve the consistency of a user-query-style outfit description with respect to an outfit collage image, using a weighted checklist of binary criteria.
+
+Feedback rules:
+- If all checklist items are YES, write a short positive feedback sentence.
+- If any item is NO, identify the most important inconsistency or unsupported detail.
+
+Rewrite rules:
+- Write one concise user-query-style outfit description.
+- Keep supported garments, colors, and visible styling details.
+- Remove or soften unsupported details.
+- Preserve any original numeric temperature exactly if present.
+- If multiple original visible details are unsupported, remove them rather than replacing them with new inventions.
+- Do not add brands unless visible in the image/text.
+- Keep it natural and short.
+
+Return JSON only:
+{
+  "decisions": [
+    {"id": "<checklist id>", "answer": "yes" or "no"}
+  ],
+  "feedback": "<per rules above>",
+  "rewrite": "<per rules above>"
+}
+Do not output anything outside this JSON object.
+
+Checklist:
+{checklist_block}
+
+Instructions:
+- For every checklist item, answer YES or NO.
+- Treat each item independently.
+- Be concise.
+- Base all decisions ONLY on the ORIGINAL image and ORIGINAL description.
+- Do not reward a rewrite for adding unsupported visual details.
+- The rewrite should preserve all original supported details and remove or soften unsupported ones.
+- If the original description is already consistent, keep the rewrite very close to it.
+- If there is no clear weather in the original description, do not invent a numeric temperature.
+- Do not mention this checklist or internal reasoning in the rewrite.
+
+Consistency definition:
+- The description must not contradict the outfit image and must not invent garments, accessories, colors, brands, patterns, or attributes not visually supported.
+- Weather, if mentioned, must include:
+  (a) the exact numeric temperature(s) already present in the original text (°C), and
+  (b) a qualitative thermal feeling consistent with the temperature and image (e.g., chilly, warm, humid, windy, rainy).
+- Query-style means a short search-like fragment, not a narrative sentence; avoid explicit “I’m looking for / want / need” wording.
+
+Occasion & weather phrasing guide (no phrase-picking):
+- When adding weather feeling, express the dominant felt factor or change (e.g., windy and cold, very humid, rainy chill, big night-time temperature drop, strong indoor–outdoor contrast) without adding numbers.
+- When adding occasion/context, use ONE concrete real-life event or activity (e.g., wedding, staff dinner, outdoor brunch, vacation sightseeing, outdoor concert, cold rainy commute) as a short clause.
+- Combine both into a single natural query sentence; keep them specific but brief.

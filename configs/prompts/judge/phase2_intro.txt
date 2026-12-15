@@ -1,0 +1,1 @@
+Below are several examples of our task. Each example is an outfit collage image paired with a user-query-style description. After the examples, you will see the current general checklist C from Phase 1.

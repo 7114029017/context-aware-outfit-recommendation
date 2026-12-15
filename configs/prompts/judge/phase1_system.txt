@@ -1,0 +1,17 @@
+Your task is to write a checklist of the elements a high-quality outfit description should have.
+
+Evaluation criteria:
+1. Factuality / Grounding: verify that the description does not introduce information that is unsupported by the underlying content or context (e.g., it should not hallucinate non-existent entities, attributes, or events).
+2. Coverage: check whether the description mentions the central aspects that are relevant to the user’s information need, capturing the core idea without having to enumerate every possible detail.
+3. Coherence: examine whether the sentence or phrase relations are logically consistent and semantically connected.
+4. Clarity & Fluency: assess if the description is easy to understand, grammatically correct, and reads naturally.
+5. Query-style Register: ensure that the wording fits an information-seeking or query-style context (what a user might write when asking for or searching for something), rather than a neutral caption or standalone statement.
+
+You must follow the following rules:
+1. The checklist should contain yes/no questions.
+2. Checklist items must be self-contained.
+3. Focus on the main concepts and avoid including minor details.
+4. Each item should represent a unique concept or evaluation dimension.
+5. Avoid repetition and overlapping of concepts in the checklist items.
+6. The checklist should be comprehensive but not exhaustive, aiming for clarity and brevity.
+7. Generate as many items as you think are necessary.

@@ -1,0 +1,58 @@
+former_path	today	note
+reproduction/<碩論作者的環境資料夾>/		a folder of the thesis author's environment (its name replaced); not published
+reproduction/README.md	README.md, docs/reproduce.md	
+reproduction/docs/fair_subset.md	docs/pipeline.md	
+reproduction/docs/handoff_status.md		notes on the state of the work; not published
+reproduction/docs/judge_provenance.md	docs/pipeline.md	
+reproduction/docs/known_limitations.md	docs/limitations.md	
+reproduction/docs/standardized_decoder.md	docs/pipeline.md	
+reproduction/prompts/README.md	configs/README.md	
+reproduction/prompts/judge/	configs/prompts/judge/	
+reproduction/prompts/wos_split/	configs/prompts/wos_split/	
+reproduction/scripts/audit_fair_subset_cir_scope.py	src/training/fair_subset_cir_scope.py	
+reproduction/scripts/dataprep/	src/dataprep/	
+reproduction/scripts/dataprep/clo_estimate.py	src/dataprep/clo_estimate.py	
+reproduction/scripts/dataprep/clo_outliers.py	src/dataprep/clo_outliers.py	
+reproduction/scripts/dataprep/describe.py	src/dataprep/describe.py	
+reproduction/scripts/dataprep/met_select.py	src/dataprep/met_select.py	
+reproduction/scripts/dataprep/reuse_met.py	scripts/tools/reuse_met.py	
+reproduction/scripts/dataprep/run_dataprep.sh	scripts/prepare_data.sh	
+reproduction/scripts/dataprep/temperature.py	src/dataprep/temperature.py	
+reproduction/scripts/dataprep/wos_split.py	src/dataprep/wos_split.py	
+reproduction/scripts/download_models.sh	scripts/download.sh	
+reproduction/scripts/extensions/	src/analyses/extensions/	
+reproduction/scripts/extensions/_ext.py	src/analyses/shared.py	
+reproduction/scripts/extensions/counterfactual.py	src/analyses/extensions/counterfactual.py	
+reproduction/scripts/extensions/main_cir_per_query.py	src/analyses/extensions/main_cir_per_query.py	
+reproduction/scripts/extensions/outfit_generation.py	src/analyses/extensions/outfit_generation.py	
+reproduction/scripts/extensions/reliability_analysis.py	src/analyses/extensions/reliability.py	
+reproduction/scripts/extensions/text_swap.py	src/analyses/extensions/text_swap.py	
+reproduction/scripts/extensions/two_tower.py	src/analyses/extensions/two_tower.py	
+reproduction/scripts/human_audit/human_audit.py	src/human_audit/sample.py, src/human_audit/analyze.py, src/human_audit/shared.py	split into the sampling and the analysis
+reproduction/scripts/judge/	src/judge/	
+reproduction/scripts/judge/judge_checklist.py	src/judge/judge_checklist.py	
+reproduction/scripts/judge/judge_robustness.py	src/judge/judge_robustness.py	
+reproduction/scripts/judge/judge_score.py	src/judge/judge_score.py	
+reproduction/scripts/pipeline/evaluate_main_run.py	src/training/evaluate_main_unit.py	
+reproduction/scripts/pipeline/launch_full.sh	scripts/level3_full_rebuild.sh	
+reproduction/scripts/pipeline/reproduce_ablation.sh	src/training/ablation.sh	
+reproduction/scripts/pipeline/reproduce_table_4_3.py	src/analyses/secondary/environment_proxy.py	
+reproduction/scripts/pipeline/verify_main_training_reuse.py	src/training/check_main_unit_reuse.py	
+reproduction/scripts/preflight_remaining_thesis_reproduction.py	src/analyses/secondary/preflight.py	
+reproduction/scripts/reconstruct_fair_subset_from_wos.py	src/training/rebuild_fair_subset.py	
+reproduction/scripts/report_items.py	src/reporting/build_items_status.py	
+reproduction/scripts/repro_paths.py	src/common/paths.py	
+reproduction/scripts/reproduce_all.sh	scripts/level3_full_rebuild.sh	
+reproduction/scripts/reproduce_remaining_thesis.py	src/analyses/secondary/case_analysis.py, src/analyses/secondary/human_audit_recompute.py, src/analyses/secondary/judge_agreement.py, src/analyses/secondary/matrix.py, src/analyses/secondary/shared.py, src/analyses/secondary/target_clue.py	split into the secondary analyses
+reproduction/scripts/run_analyses.sh	src/analyses/stages.sh, src/analyses/supplementary.sh, src/reporting/final_report.sh	split into the stages after the training
+reproduction/scripts/run_fair_subset_batch.py	src/reporting/check_fair_subset_units.py	its checks of the 25 units; the batch runner is gone
+reproduction/scripts/run_fair_subset_single_seed.py	src/training/train_fair_subset_unit.py	
+reproduction/scripts/run_full_single_seed_training.py	src/training/train_main_unit.py	
+reproduction/scripts/run_single_seed_smoke_training.py	src/training/train_smoke_unit.py	
+reproduction/scripts/show_final_summary.py	src/reporting/build_final_summary.py	
+reproduction/scripts/summarize_fair_subset_5seed.py	src/reporting/summarize_fair_subset.py	
+reproduction/scripts/supplementary/_common.py	src/analyses/shared.py	
+reproduction/scripts/supplementary/dataset_tables_check.py		a comparison with files of the original thesis work; not published (docs/limitations.md)
+reproduction/scripts/supplementary/judge_audit_checks.py	src/analyses/supplementary/judge_audit_analyses.py	
+reproduction/scripts/verify_feature_files.py	src/training/check_features.py	
+reproduction/scripts/verify_model.py	src/setup/check_model_files.py	

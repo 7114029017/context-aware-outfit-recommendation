@@ -1,0 +1,35 @@
+{
+ "frozen": "2026-11-18",
+ "basis": [
+  "written decisions of 2026-11-17",
+  "written decisions of 2026-11-18",
+  "冷熱詞規則確認單（最終版）2026-11-18 (both reviewers)"
+ ],
+ "random_seed": 42,
+ "strata": {
+  "low": 10,
+  "high": 10,
+  "conflict": 10
+ },
+ "data_freeze": "reproduction/runs/dataprep_v1_clofix (frozen 2026-10-16T18:07:34Z, 70,358 files)",
+ "git_commit_before_freeze": "3ea8964924100be3d0dde8902f599b9752d39d91",
+ "sha256": {
+  "reproduction/docs/acceptance_criteria.md": {
+   "sha256": "484e5dc8d0bb43d3282159cee9f4a03f0384986b3739c56fcdd0dd77a892604a",
+   "what": "acceptance criteria (two layers, R01-R07 rules, human audit, case examples)"
+  },
+  "reproduction/runs/dataprep_v1_clofix/human_audit/criteria.json": {
+   "sha256": "88015e9ee776221ad0249568abd326eeb938b5c91083671d53d9c91776717201",
+   "what": "judging criteria (form text)"
+  },
+  "reproduction/scripts/human_audit/human_audit.py": {
+   "sha256": "22b9c6571400c32f3d3b24f5471df3627aa60490043313ed3b0797fc4b012de7",
+   "what": "sampling (select_cases, seed 42), form builder and statistics"
+  },
+  "reproduction/scripts/human_audit/templates/form.html": {
+   "sha256": "8efc18f16a38b5aaa9f5740170913a283fe944f103f97a27ddca0d5df1a655d0",
+   "what": "form template (YES / NO / NA, blind)"
+  }
+ },
+ "rule": "These files are not changed during the formal 30-case audit. The 30 IDs, strata and their SHA-256 are recorded by `human_audit.py sample` (manifest_human_audit_sample.json)."
+}

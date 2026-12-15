@@ -1,0 +1,51 @@
+method	input	location	source	use
+level1	outputs of the published run (main results)	runs/full_20261025T021859Z/RUN_STATUS.txt	release tors_main_outputs.tar	required
+level1	outputs of the legacy run (supplementary comparison)	runs/full_20261018T110611Z/RUN_STATUS.txt	release tors_legacy_outputs.tar	optional
+level1	the frozen data (its freeze record is checked)	{DATA}/freeze/data_freeze_manifest.json	release tors_data.tar	required
+level2	records of the published unit	runs/full_20261025T021859Z/main/context_seed1/full_train_manifest.json	release tors_main_outputs.tar	required
+level2	the frozen data	{DATA}/freeze/data_freeze_manifest.json	release tors_data.tar	required
+level2	the fixed splits	data/splits/SHA256SUMS.txt	git	required
+level2	the upstream model code	third_party/SHA256SUMS	git	required
+level2	Polyvore Outfits annotations and metadata	{polyvore_root.txt}/polyvore_item_metadata.json	download	required
+level2	upstream item image features	{upstream_features_root.txt}/img_feats_fashionClip.pkl	download --with-upstream-features	required
+level2	upstream item text features	{upstream_features_root.txt}/encoded_title_description_distiluse-base-multilingual-cased-v2.pkl	download --with-upstream-features	required
+level2	upstream item category features	{upstream_features_root.txt}/encoded_category_distiluse-base-multilingual-cased-v2.pkl	download --with-upstream-features	required
+level2	upstream outfit title features	{upstream_features_root.txt}/encoded_outfitUrlTitle_en_fashionClip.pkl	download --with-upstream-features	required
+level2	FashionCLIP (the context features)	{fashionclip_root.txt}/model.safetensors	download --with-fashionclip	required
+level2	the context features (FashionCLIP features of the descriptions)	{DATA}/features/SHA256SUMS	obtain docs/reproduce.md#the-context-features	required
+level3	the frozen data with the judge scores and the human audit (or the folder of the data preparation)	{DATA}/freeze/data_freeze_manifest.json	release tors_data.tar	required
+level3	the fixed splits	data/splits/SHA256SUMS.txt	git	required
+level3	the upstream model code	third_party/SHA256SUMS	git	required
+level3	the frozen human-audit records	results/frozen/human_audit_formal30_20261118.json	git	required
+level3	Polyvore Outfits annotations and metadata	{polyvore_root.txt}/polyvore_item_metadata.json	download	required
+level3	upstream item image features	{upstream_features_root.txt}/img_feats_fashionClip.pkl	download --with-upstream-features	required
+level3	upstream item text features	{upstream_features_root.txt}/encoded_title_description_distiluse-base-multilingual-cased-v2.pkl	download --with-upstream-features	required
+level3	upstream item category features	{upstream_features_root.txt}/encoded_category_distiluse-base-multilingual-cased-v2.pkl	download --with-upstream-features	required
+level3	upstream outfit title features	{upstream_features_root.txt}/encoded_outfitUrlTitle_en_fashionClip.pkl	download --with-upstream-features	required
+level3	FashionCLIP (the context features, counterfactual analysis)	{fashionclip_root.txt}/model.safetensors	download --with-fashionclip	required
+level3	the context features (FashionCLIP features of the descriptions)	{DATA}/features/SHA256SUMS	obtain docs/reproduce.md#the-context-features	required
+level3	outputs of the published run (the final comparison)	runs/full_20261025T021859Z/RUN_STATUS.txt	release tors_main_outputs.tar	optional
+level3	Polyvore item images (color analysis, case figures)	{polyvore_root.txt}/images/.complete	download --with-images	optional
+level3	Nomic text embedding model (checklist coverage)	{nomic_model_root.txt}	download --with-nomic	optional
+level3	Nomic model code (checklist coverage)	{nomic_code_root.txt}	download --with-nomic	optional
+level3	2024 Adult Compendium (MET reference check)	{compendium_pdf.txt}	download --with-compendium	optional
+data	Polyvore Outfits annotations and metadata	{polyvore_root.txt}/polyvore_item_metadata.json	download	required
+data	Polyvore item images (the collages)	{polyvore_root.txt}/images/.complete	download --with-images	required
+data	2024 Adult Compendium (MET candidate list)	{compendium_pdf.txt}	download --with-compendium	required
+data	FashionCLIP (context features)	{fashionclip_root.txt}/model.safetensors	download --with-fashionclip	required
+data	Gemma 3 4B IT (CLO, MET, descriptions)	{gemma3_4b_root.txt}	download --gemma4b	required
+data	Qwen3-VL-32B-Instruct (factor split)	{qwen3_vl_32b_root.txt}	download --qwen	required
+data	the fixed splits	data/splits/SHA256SUMS.txt	git	required
+data	CLO values of ASHRAE 55-2010 Addendum h, Table 5.2.2.2A (ensembles)	data/references/clo_sources/ashrae55_2010h_ensembles.csv	obtain docs/data.md#the-clo-sources	required
+data	CLO values of ASHRAE 55-2010 Addendum h, Table 5.2.2.2B (garments)	data/references/clo_sources/ashrae55_2010h_garments.csv	obtain docs/data.md#the-clo-sources	required
+data	CLO values of Smallcombe et al. 2021 (ASHRAE RP-1760), Tables 1 and 2 (ensembles)	data/references/clo_sources/rp1760_ensembles.csv	obtain docs/data.md#the-clo-sources	required
+data	CLO values of Zhao et al., SSRN 5357611, Tables 1 and 2 (garments)	data/references/clo_sources/zhao2025_garments.csv	obtain docs/data.md#the-clo-sources	required
+data	CLO values of Zhao et al., SSRN 5357611, Table 3 and Appendix B (ensembles)	data/references/clo_sources/zhao2025_ensembles.csv	obtain docs/data.md#the-clo-sources	required
+data	prompts	configs/prompts	git	required
+judge	the frozen data folder	{DATA}/freeze/data_freeze_manifest.json	step data	required
+judge	Qwen3-VL-32B-Instruct (judge A)	{qwen3_vl_32b_root.txt}	download --qwen	required
+judge	Gemma-3-27B-it (judge B)	{gemma3_27b_judge_root.txt}	download --gemma27b	required
+judge	judge prompts	configs/prompts/judge	git	required
+judge	the outfits of the prompt-robustness check	data/judge/prompt_robustness_sample_ids.csv	git	required
+audit	the judge scores in the data folder	{DATA}/judge	step judge	required
+audit	Polyvore item images (the reviewers' forms)	{polyvore_root.txt}/images/.complete	download --with-images	required

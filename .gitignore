@@ -1,0 +1,15 @@
+runs/
+__pycache__/
+*.pyc
+.venv*/
+.local/
+.work/
+.repro_work/
+_external/
+# tables whose terms do not allow redistributing them: each user makes or keeps them locally (docs/data.md)
+data/references/clo_sources/*.csv
+data/references/clo/
+data/references/met/
+# the Release assets and their checksum file, downloaded to the repository root and unpacked there (docs/reproduce.md)
+/tors_*.tar
+/SHA256SUMS

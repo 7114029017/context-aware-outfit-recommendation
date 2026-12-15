@@ -1,0 +1,8 @@
+You are given an outfit collage image and a user-query-style outfit description.
+Step 1: Look only at the image and internally identify the main garments, colours, and design details you can see. Do NOT output this list.
+Step 2: Using only what you saw in Step 1 plus the text description, assess the consistency of the description with respect to the image, following the checklist in the system message.
+All YES/NO decisions must be justified by what is actually visible in the image; if you are unsure whether an item, colour, or detail appears, treat it as absent.
+Return JSON only, in the exact schema specified, with no additional text.
+
+Description:
+{desc}

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30-case Human Audit</title>
+  <!-- Written by reproduction/scripts/human_audit/human_audit.py from templates/form.html: the 2025 form
+       (notebook P06, cell 8) with the corrections of CHANGE 2 in human_audit.py. -->
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #d8dee8;
+      --soft: #f8fafc;
+      --panel: #ffffff;
+      --blue: #2f77b4;
+      --orange: #f28e2b;
+      --green: #15803d;
+      --red: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      color: var(--ink);
+      background: #eef2f7;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px 12px;
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 18px;
+      align-items: center;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .progress-text { font-size: 13px; color: var(--muted); text-align: right; margin-bottom: 7px; }
+    .progress-track {
+      width: 100%; height: 10px; border-radius: 999px;
+      background: #e2e8f0; overflow: hidden; border: 1px solid #cbd5e1;
+    }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--orange)); transition: width 0.18s ease; }
+    main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 28px; }
+    /* two columns: the images and the description stay in view while the questions scroll */
+    .case-body { display: grid; grid-template-columns: minmax(340px, 40%) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .visual { position: sticky; top: 112px; max-height: calc(100vh - 124px); overflow-y: auto; padding-right: 4px; }
+    .answers { min-width: 0; }
+    .toolbar, .question-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    .toolbar { padding: 14px; display: grid; grid-template-columns: 220px minmax(0, 1fr) auto auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+    label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: #334155; }
+    input[type="text"], textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 9px 10px; font: inherit; outline: none; }
+    input[type="text"]:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 119, 180, 0.12); }
+    button { min-height: 38px; border: 1px solid transparent; border-radius: 6px; padding: 8px 12px; font: inherit; font-weight: 850; cursor: pointer; background: var(--blue); color: #fff; }
+    button.secondary { background: #fff; color: #334155; border-color: var(--line); }
+    button.orange { background: var(--orange); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .count-box { color: var(--muted); font-size: 13px; line-height: 1.55; align-self: center; }
+    .question-card { padding: 16px; }
+    .case-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
+    .case-title { margin: 0; font-size: 18px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .badge { border-radius: 999px; padding: 4px 8px; background: #e2e8f0; color: #334155; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .badge.conflict { background: #ffedd5; color: #9a3412; }
+    .badge.high { background: #dcfce7; color: #166534; }
+    .badge.low { background: #fee2e2; color: #991b1b; }
+    .image-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 12px 0 14px; }
+    .image-tile { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+    .image-tile img { display: block; width: 100%; height: 108px; object-fit: contain; background: #f8fafc; }
+    .image-label { padding: 6px 7px; font-size: 12px; color: var(--muted); text-align: center; border-top: 1px solid #eef2f7; }
+    .collage { margin: 12px 0 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+    .collage img { display: block; width: 100%; max-height: 42vh; object-fit: contain; background: #f8fafc; }
+    .description { margin: 12px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); line-height: 1.65; font-size: 15px; }
+    .desc-label { display: block; color: var(--muted); font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+    .desc-en { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+    .desc-zh { font-size: 13px; color: var(--muted); }
+    .lists { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .list-panel { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+    .list-panel h2 { margin: 0; padding: 11px 13px; background: #f8fafc; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .check-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border-bottom: 1px solid #eef2f7; }
+    .check-row:last-child { border-bottom: 0; }
+    .check-row.unanswered { background: #fff7ed; }
+    .check-text { display: grid; gap: 4px; }
+    .question-en { font-size: 13px; line-height: 1.45; font-weight: 800; color: var(--ink); }
+    .question-zh { font-size: 12px; line-height: 1.45; color: var(--muted); }
+    .criteria { font-size: 12px; line-height: 1.45; color: #475569; border-left: 3px solid var(--line); padding-left: 7px; }
+    .choices { display: flex; gap: 6px; }
+    .choice { display: flex; align-items: center; gap: 4px; margin: 0; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .choice input { margin: 0; }
+    .choice.na { color: var(--muted); }
+    .note-box { margin-top: 14px; }
+    .note-box textarea { min-height: 54px; resize: vertical; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+    .last-count { color: var(--muted); font-size: 13px; }
+    @media (max-width: 860px) {
+      .header-inner { grid-template-columns: 1fr; }
+      .progress-text { text-align: left; }
+      .toolbar { grid-template-columns: 1fr; }
+      .lists { grid-template-columns: 1fr; }
+      .case-head { display: block; }
+      .case-body { grid-template-columns: 1fr; }
+      .visual { position: static; max-height: none; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>30-case Human Audit</h1>
+        <p class="subtitle">Answer every question of both C* checklists with YES, NO or NA (cannot be determined from the images); nothing is preselected. Judge the English description against the collage and the item images; Chinese text, where shown, is only a reading aid.<br>
+          兩份 C* 檢核表的每一題都要選 YES、NO 或 NA（圖片無法判斷），沒有預設答案。依拼貼圖與單品圖判斷英文描述；中文（若有）只是輔助閱讀。</p>
+      </div>
+      <div>
+        <div class="progress-text" id="progressText">0 / 30 cases completed</div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div>
+        <label for="reviewer">Reviewer name / 判斷者</label>
+        <input id="reviewer" type="text" value="" placeholder="required" oninput="onReviewer(event)">
+      </div>
+      <div class="count-box" id="currentCount">Current case: answered 0 of 0</div>
+      <button class="secondary" type="button" onclick="clearSaved()">Clear saved answers</button>
+      <button class="orange" type="button" onclick="exportCsv()">Export A38 CSV</button>
+    </div>
+
+    <section class="question-card">
+      <div class="case-head">
+        <div>
+          <h2 class="case-title" id="caseTitle"></h2>
+          <div class="badges" id="caseBadges"></div>
+        </div>
+        <div class="count-box" id="pageIndex"></div>
+      </div>
+      <div class="case-body">
+        <div class="visual">
+          <div class="description">
+            <span class="desc-label">Generated description / 生成描述</span>
+            <div class="desc-en" id="descriptionText"></div>
+            <div class="desc-zh" id="descriptionTextZh"></div>
+          </div>
+          <div id="outfitCollage"></div>
+          <div class="image-grid" id="outfitImages"></div>
+        </div>
+        <div class="answers">
+          <div class="lists">
+            <div class="list-panel"><h2>Qwen C* checklist</h2><div id="qwenList"></div></div>
+            <div class="list-panel"><h2>Gemma C* checklist</h2><div id="gemmaList"></div></div>
+          </div>
+          <div class="note-box">
+            <label for="caseNote">Note for this case (optional) / 備註（可不填）</label>
+            <textarea id="caseNote" oninput="onNote(event)"></textarea>
+          </div>
+          <div class="nav-row">
+            <button class="secondary" type="button" id="prevBtn" onclick="goPrev()">Previous</button>
+            <div class="last-count" id="lastCount">Answers are saved in this browser as you go.</div>
+            <button type="button" id="nextBtn" onclick="goNext()">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cases = __CASES_JSON__;
+    const checklists = __CHECKLISTS_JSON__;
+    const storageKey = __STORAGE_KEY_JSON__;
+    const showStratum = __SHOW_STRATUM_JSON__;
+    let currentIndex = 0;
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (saved && saved.answers) return { answers: saved.answers, notes: saved.notes || {}, reviewer: saved.reviewer || "" };
+      } catch (err) { }
+      return { answers: {}, notes: {}, reviewer: "" };
+    }
+    function saveState() { localStorage.setItem(storageKey, JSON.stringify(state)); }
+    function answerKey(setId, checklist, itemId) { return `${setId}__${checklist}__${itemId}`; }
+    function answerOf(setId, checklist, itemId) { return state.answers[answerKey(setId, checklist, itemId)] || ""; }
+    function escapeHtml(value) {
+      return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+    }
+    function checklistItems(name) { return checklists[name] || []; }
+    function renderImages(c) {
+      const el = document.getElementById("outfitImages");
+      const items = c.items || [];
+      el.innerHTML = items.map(item => `
+        <div class="image-tile">
+          <img src="${escapeHtml(item.image_src)}" alt="${escapeHtml(item.display_label || 'Outfit item')}">
+          <div class="image-label">${escapeHtml(item.display_label || 'Item')}</div>
+        </div>`).join("");
+    }
+    function renderCollage(c) {
+      const el = document.getElementById("outfitCollage");
+      el.innerHTML = c.collage_src ? `
+        <div class="collage">
+          <img src="${escapeHtml(c.collage_src)}" alt="Outfit collage">
+          <div class="image-label">Collage scored by the judges / 評分模型看到的拼貼圖</div>
+        </div>` : "";
+    }
+    function choice(key, value, answer) {
+      const checked = answer === value ? "checked" : "";
+      const title = value === "NA" ? ' title="Cannot be determined from the images / 圖片無法判斷"' : "";
+      return `<label class="choice${value === "NA" ? " na" : ""}"${title}><input type="radio" name="${escapeHtml(key)}" value="${value}" data-key="${escapeHtml(key)}" ${checked} onchange="onAnswer(event)">${value}</label>`;
+    }
+    function renderList(containerId, checklistName, setId) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = checklistItems(checklistName).map(item => {
+        const key = answerKey(setId, checklistName, item.id);
+        const answer = answerOf(setId, checklistName, item.id);
+        const zh = item.text_zh ? `<span class="question-zh">${escapeHtml(item.text_zh)}</span>` : "";
+        const criteria = item.criteria ? `<span class="criteria">${escapeHtml(item.criteria)}</span>` : "";
+        return `<div class="check-row${answer ? "" : " unanswered"}" data-row="${escapeHtml(key)}"><span class="check-text"><span class="question-en">${escapeHtml(item.text)}</span>${zh}${criteria}</span><span class="choices">${choice(key, "YES", answer)}${choice(key, "NO", answer)}${choice(key, "NA", answer)}</span></div>`;
+      }).join("");
+    }
+    function renderBadges(c) {
+      const badges = [];
+      if (showStratum) badges.push(`<span class="badge ${escapeHtml(c.audit_stratum || "")}">${escapeHtml(c.audit_stratum)}</span>`);
+      for (const value of [c.temp_bin, c.met_bin, c.occasion_bin, c.style_bin]) badges.push(`<span class="badge">${escapeHtml(value)}</span>`);
+      return badges.join("");
+    }
+    function countCase(c) {
+      let answered = 0;
+      let total = 0;
+      for (const checklistName of ["qwen", "gemma"]) {
+        for (const item of checklistItems(checklistName)) {
+          total += 1;
+          if (answerOf(c.set_id, checklistName, item.id)) answered += 1;
+        }
+      }
+      return { answered, total };
+    }
+    function caseComplete(c) { const counts = countCase(c); return counts.answered === counts.total; }
+    function firstIncomplete() { return cases.findIndex(c => !caseComplete(c)); }
+    function updateProgress() {
+      const done = cases.filter(caseComplete).length;
+      const pct = cases.length ? (done / cases.length) * 100 : 0;
+      document.getElementById("progressText").textContent = `${done} / ${cases.length} cases completed`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+    function updateCurrentCount() {
+      const counts = countCase(cases[currentIndex]);
+      document.getElementById("currentCount").textContent = `Current case: answered ${counts.answered} of ${counts.total}`;
+    }
+    function renderCase() {
+      const c = cases[currentIndex];
+      document.getElementById("caseTitle").textContent = `Case ${currentIndex + 1} - set_id=${c.set_id}`;
+      document.getElementById("pageIndex").textContent = `Page ${currentIndex + 1} / ${cases.length}`;
+      document.getElementById("caseBadges").innerHTML = renderBadges(c);
+      renderCollage(c);
+      renderImages(c);
+      document.getElementById("descriptionText").textContent = c.generated_title || "";
+      document.getElementById("descriptionTextZh").textContent = c.generated_title_zh || "";
+      renderList("qwenList", "qwen", c.set_id);
+      renderList("gemmaList", "gemma", c.set_id);
+      document.getElementById("caseNote").value = state.notes[c.set_id] || "";
+      document.getElementById("reviewer").value = state.reviewer || "";
+      document.getElementById("prevBtn").disabled = currentIndex === 0;
+      document.getElementById("nextBtn").textContent = currentIndex === cases.length - 1 ? "Finish" : "Next";
+      updateCurrentCount();
+      updateProgress();
+    }
+    function onAnswer(event) {
+      const key = event.target.dataset.key;
+      state.answers[key] = event.target.value;
+      saveState();
+      const row = event.target.closest(".check-row");
+      if (row) row.classList.remove("unanswered");
+      updateCurrentCount();
+      updateProgress();
+    }
+    function onNote(event) {
+      state.notes[cases[currentIndex].set_id] = event.target.value;
+      saveState();
+    }
+    function onReviewer(event) {
+      state.reviewer = event.target.value.trim();
+      saveState();
+    }
+    function goNext() {
+      const counts = countCase(cases[currentIndex]);
+      document.getElementById("lastCount").textContent = counts.answered === counts.total
+        ? "This case is complete." : `This case still has ${counts.total - counts.answered} unanswered question(s).`;
+      if (currentIndex < cases.length - 1) { currentIndex += 1; renderCase(); toTop(); return; }
+      const first = firstIncomplete();
+      if (first < 0) alert("All cases are complete. Export the A38 CSV now, or go back to revise answers.");
+      else alert(`Case ${first + 1} still has unanswered questions.`);
+    }
+    function goPrev() {
+      if (currentIndex > 0) { currentIndex -= 1; renderCase(); toTop(); }
+    }
+    function placeVisual() {  // keep the sticky image column just below the sticky header, whatever its height
+      const h = document.querySelector("header").offsetHeight + 12;
+      const visual = document.querySelector(".visual");
+      if (visual) { visual.style.top = `${h}px`; visual.style.maxHeight = `calc(100vh - ${h + 12}px)`; }
+    }
+    window.addEventListener("resize", placeVisual);
+    window.addEventListener("load", placeVisual);
+    function toTop() {  // a new case starts at its first question, with its images in view
+      window.scrollTo({ top: 0 });
+      const visual = document.querySelector(".visual");
+      if (visual) visual.scrollTop = 0;
+    }
+    function clearSaved() {
+      if (!confirm("Clear all saved answers, notes and the reviewer name?")) return;
+      state = { answers: {}, notes: {}, reviewer: "" };
+      saveState();
+      currentIndex = 0;
+      document.getElementById("lastCount").textContent = "Saved answers cleared.";
+      renderCase();
+    }
+    function csvEscape(value) {
+      const s = String(value ?? "");
+      if (/[",\n\r]/.test(s)) return `"${s.replaceAll('"', '""')}"`;
+      return s;
+    }
+    function exportCsv() {
+      const reviewer = (document.getElementById("reviewer").value || "").trim();
+      if (!reviewer) {
+        alert("Enter the reviewer name before exporting.");
+        document.getElementById("reviewer").focus();
+        return;
+      }
+      const first = firstIncomplete();
+      if (first >= 0) {
+        alert(`Case ${first + 1} has unanswered questions; every question needs YES, NO or NA before export.`);
+        currentIndex = first;
+        renderCase();
+        return;
+      }
+      const headers = ["reviewer", "set_id", "sample_order", "audit_stratum", "checklist", "item_id", "question_zh", "question_en", "weight", "human_answer", "human_answer_yes", "note"];
+      const rows = [headers];
+      const ordered = [...cases].sort((a, b) => a.sample_order - b.sample_order);
+      for (const c of ordered) {
+        for (const checklistName of ["qwen", "gemma"]) {
+          for (const item of checklistItems(checklistName)) {
+            const answer = answerOf(c.set_id, checklistName, item.id);
+            rows.push([reviewer, c.set_id, c.sample_order, c.audit_stratum, checklistName, item.id, item.text_zh || "", item.text, item.weight ?? 1, answer, answer === "YES" ? "1" : answer === "NO" ? "0" : "", state.notes[c.set_id] || ""]);
+          }
+        }
+      }
+      const csv = rows.map(row => row.map(csvEscape).join(",")).join("\n");
+      const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `A38_human_audit_30_manual_results_${reviewer.replace(/[^\p{L}\p{N}_-]+/gu, "_")}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+    renderCase();
+  </script>
+</body>
+</html>

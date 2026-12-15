@@ -1,0 +1,4 @@
+# Check out every file byte for byte on every platform: the SHA-256 checks of data and results depend on it.
+* -text
+# Shell scripts always use LF line endings.
+*.sh text eol=lf

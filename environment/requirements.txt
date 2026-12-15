@@ -1,0 +1,19 @@
+# Runtime Python packages of the training, the analyses, the reports, the data preparation on the GPU and the
+# LLM judging. Requires Python 3.12. Install a CUDA build of torch and torchvision for your GPU FIRST (the published
+# runs used torch 2.9.1+cu130 and torchvision 0.24.1+cu130); this file intentionally does not install or replace a
+# GPU-specific PyTorch build. Each run records the versions it found in <run>/environment/environment_validation.json.
+#
+# The versions are those of the environment that made the published runs (environment/pip_freeze_venv_repro.txt).
+numpy==2.0.2
+transformers==4.57.1
+scikit-learn==1.6.1
+einops==0.8.1
+Pillow==11.3.0
+tqdm==4.67.1
+ipdb==0.13.13
+pandas==2.2.3
+scipy==1.18.1
+huggingface_hub==0.36.2
+# The 32B and 27B models (src/dataprep/wos_split.py, src/judge/) load with device_map, which transformers only
+# allows with accelerate.
+accelerate==1.11.0

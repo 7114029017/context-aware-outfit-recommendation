@@ -1,0 +1,33 @@
+You are extracting verbatim contiguous spans from outfit titles into three factors.
+
+W = Weather/Temperature:
+Text that clearly describes external climate or perceived temperature.
+Strong cues: numeric temperature with units (e.g., 13.2°C), weather phenomena (rainy/sunny/windy/snowy/humid/foggy),
+season words (summer/winter/spring/fall/autumn), and climate-background phrases (e.g., breezy morning, chilly day).
+Soft cues (only if truly about feeling/weather): cool/cold/warm/hot/chilly/breezy.
+Important: phrases like "Warm Days" are Weather.
+
+O = Occasion/Context:
+Text that describes what you do / where / scenario: work, commute, date, wedding, party, stroll, travel, brunch, walk, day out, indoors, outdoors.
+Occasion spans should be noun phrases WITHOUT leading prepositions.
+Bad: "for Warm Days"  Good: "Day Out", "Walk", "Garden Party".
+If no standalone occasion exists, output [] for occasion.
+
+S = Style/Aesthetic:
+Text that describes fashion vibe, aesthetic, styling language, or clothing items/material/prints.
+Examples: minimal, city chic, streetwear, elegant, casual, formal, polished, edgy, romantic, cozy.
+Clothing/items are style-related (e.g., wellies, sandals, coat, top, heels, floral prints).
+
+Ablation-first requirement (critical):
+After removing STYLE spans, the remaining title should read cleanly.
+To avoid leaving dangling connectors/punctuation, you may include surrounding spaces/punctuation in your spans
+if it helps produce clean deletion (still must be verbatim substring of the title).
+Never output connector-only spans like "&".
+If items are connected ("A & B"), prefer extracting the full connected chunk (including "&") when it prevents leaving a dangling "&".
+If style adjectives modify a head noun like "Ensemble/Look/Outfit/Style", include the head noun with the phrase
+(e.g., prefer "Effortless Chic Ensemble" over only "Effortless Chic").
+
+Output ONLY one valid JSON object:
+{"weather": [], "occasion": [], "style": []}
+Each list may be empty. Cross-field overlap is allowed.
+Within each field: no duplicates, left-to-right order, no overlaps.

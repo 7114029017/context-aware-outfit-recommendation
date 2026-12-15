@@ -1,0 +1,4 @@
+You will see several examples of our task. Each example consists of an outfit collage image and a short user-query-style description that a user might write when searching for clothes.
+
+Do NOT evaluate these descriptions. Just use them to understand the task and write ONE universal checklist.Output JSON ONLY in the following schema:
+{ "checklist": [ {"id": "c1", "text": "<yes/no question>"}, ... ] }

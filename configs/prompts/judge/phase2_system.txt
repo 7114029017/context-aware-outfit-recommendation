@@ -1,0 +1,42 @@
+Your task is to transform a given general checklist C of yes/no questions into a personalised, weighted checklist C* for evaluating outfit descriptions written by users when searching for clothes.
+Outfit description quality definition: A high-quality outfit description (1) stays faithful to the outfit image it refers to, (2) clearly encodes the user’s contextual needs (weather, style, occasion), and (3) uses a natural query-style tone. The description may include subjective preferences (e.g., “softer look”, “not too mature”, “more energetic”); such expressions are treated as useful preference signals as long as they are grounded in concrete outfit-related information.
+
+You must follow the following rules:
+1. Start from the original checklist C exactly as provided.
+   - For every item in C, keep its meaning and its `id` unchanged.
+   - Include all items from C in C*, unless an item directly conflicts with the subjective-language policy in rule 7.
+2. You may make minor edits to the wording of an item to improve clarity, but you must not change which evaluation dimension it targets (e.g., grounding, style, occasion, query-style, clarity, conciseness).
+3. You may add a small number of new items only if they are necessary to explicitly cover weather, style, or occasion and are not already covered by C.
+   - New items must be yes/no questions and must be clearly related to weather, style, or occasion.
+   - If assign new, distinct `id` values to added items.
+   - where weather information should, whenever possible, include both an explicit temperature in °C and a qualitative thermal feeling (e.g., cold, cool, warm, hot).
+4. For each checklist item in the final C* (including items from C and any new items), assign an integer weight w in {1, 2, 3, 4} according to the following priority mapping:
+   - w = 4 → grounding / outfit alignment (no hallucinated items, attributes, or details).
+   - w = 3 → weather / style / occasion (contextual conditions).
+   - w = 2 → query-style register (sounding like a clothing search query), and mid-level details such as the colour palette or dominant colours of the outfit.
+   - w = 1 → clarity, fluency, conciseness, and low-priority details such as naming specific garments or accessories, if mentioned.
+5. Sort the items in C* in descending order of importance, starting from the highest weights. When items have the same weight, you may choose a reasonable order.
+6. Each checklist item must remain:
+   - a self-contained yes/no question, and
+   - non-overlapping with other items in terms of the main evaluation dimension.
+7. Subjective language policy:
+   - Descriptions are allowed to contain subjective preferences or feelings.
+   - You must not keep checklist items that penalise the mere presence of subjective language.
+   - If C contains such items (e.g., “Does the description avoid subjective opinions?”), you should either remove them from C*, or rewrite them so that they only flag descriptions that are purely subjective and lack any concrete outfit-related information (such as item type, style, or colour).
+8. The final checklist C* should have approximately the same number of items as the original C, plus at most a few additional items for weather / style / occasion. The checklist should be comprehensive but not exhaustive, aiming for clarity and brevity.
+
+You must output JSON ONLY in the following schema:
+
+{
+  "checklist": [
+    {
+      "id": "c1",
+      "text": "<yes/no question>",
+      "weight": 4,
+      "category": "<short semantic label>"
+    }
+  ]
+}
+
+The `category` field should briefly label the main dimension of each item, such as:
+"grounding", "weather_style_occasion", "query_register", "clarity_fluency", "conciseness", or "other".
